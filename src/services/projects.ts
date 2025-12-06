@@ -36,3 +36,11 @@ export const submitProject = (formData: FormData) => {
 export const adminGetProjects = () => {
   return api.get<{ projects: IProject[] }>("/admin/projects");
 };
+
+export const getProjectById = (id: number) => {
+  return api.get<{ project: IProject }>(`/admin/projects/${id}`);
+};
+
+export const updateProject = (id: number, data: Partial<IProject>) => {
+  return api.put(`/admin/projects/${id}`, data);
+};
